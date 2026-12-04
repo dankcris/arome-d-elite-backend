@@ -1,10 +1,19 @@
-# Arome d'elite — Backend (Evaluación Parcial 3, DSY1104)
+# Arome d'elite — Backend (Evaluación Final Transversal, DSY1104)
 
 API REST con **Spring Boot 3.3**, **Spring Data JPA**, **Spring Security + JWT (jjwt)** y documentación **Swagger (springdoc)**.
 Frontend: repositorio `Arome-d-elite` (Next.js).
 
 ## Requisitos
 - Java 17 o superior y Maven 3.9+ (o IntelliJ / VS Code con soporte Maven).
+- **XAMPP** con el módulo **MySQL** iniciado (puerto 3306).
+
+## Base de datos en XAMPP
+1. Abrir el panel de XAMPP y presionar **Start** en **MySQL**.
+2. Abrir http://localhost/phpmyadmin → pestaña **SQL** → pegar el contenido de `database/arome.sql` → **Continuar**
+   (crea la base `arome` en utf8mb4).
+3. Las tablas (`usuarios`, `productos`, `pedidos`, `items_pedido`, `contactos`) las crea el backend solo al arrancar.
+- Conexión por defecto: `jdbc:mariadb://localhost:3306/arome`, usuario `root`, clave vacía (la de XAMPP).
+- Si tu root tiene clave o el puerto es otro: variables `DB_CLAVE`, `DB_USUARIO`, `DB_URL`.
 
 ## Ejecutar
 ```bash
@@ -12,9 +21,7 @@ mvn spring-boot:run
 ```
 - API: http://localhost:8080
 - **Swagger:** http://localhost:8080/swagger-ui.html (botón *Authorize* para pegar el token JWT)
-- Base de datos: H2 en archivo `./data/arome` (no hay que instalar nada). Se crea sola.
-- MySQL (opcional): crear la base `CREATE DATABASE arome CHARACTER SET utf8mb4;` y ejecutar
-  `mvn spring-boot:run -Dspring-boot.run.profiles=mysql` (usuario y clave en `application-mysql.properties` o variables `DB_USUARIO` y `DB_CLAVE`).
+- Las pruebas (`mvn test`) usan H2 en memoria, no tocan XAMPP.
 
 La primera vez se cargan 5 perfumes y 2 usuarios:
 
